@@ -1,4 +1,4 @@
-# GitHub MCP Server
+# Proyecto Final: GitHub MCP Server
 
 Servidor MCP local en Node.js y TypeScript que permite a un agente compatible, como Antigravity, operar sobre GitHub usando lenguaje natural. La implementación usa Zod para validar entradas, Octokit para acceder a la API, errores tipados con mensajes claros, retry con backoff, Vitest y mocks.
 
