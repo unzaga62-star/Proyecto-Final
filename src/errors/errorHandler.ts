@@ -18,10 +18,7 @@ interface OctokitLikeError {
     };
 }
 
-/**
- * Convierte errores crudos (ej. de Octokit o fetch) en nuestras clases tipadas
- * con mensajes en lenguaje natural listos para el usuario.
- */
+
 export function classifyGitHubError(
     error: unknown,
     context?: { repo?: string; resource?: string }
@@ -40,7 +37,7 @@ export function classifyGitHubError(
     const headers = err?.response?.headers ?? {};
     const apiMessage = err?.response?.data?.message ?? err?.message ?? '';
 
-    // Errores de red (sin respuesta HTTP)
+
     if (!status) {
         const isNetworkIssue =
             /fetch failed|network|econnrefused|enotfound|etimedout/i.test(apiMessage);
