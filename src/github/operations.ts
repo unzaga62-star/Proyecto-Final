@@ -419,8 +419,7 @@ export async function createCommit(
         branch: input.branch ?? 'default',
     });
 
-    // Paso 1: Consultar si el archivo ya existe para obtener su SHA actual.
-    // GitHub exige enviar el SHA del blob previo para actualizar un archivo (control de concurrencia).
+
     let existingSha: string | undefined;
 
     try {
@@ -456,7 +455,7 @@ export async function createCommit(
         );
     } catch (error) {
         // Si el error es un 404, significa que el archivo aún no existe (o que el repo no existe,
-        // lo cual se capturará limpiamente en el paso siguiente).
+        //
         if (
             error instanceof GitHubAPIError &&
             error.statusCode === 404
@@ -467,13 +466,13 @@ export async function createCommit(
         }
     }
 
-    // Paso 2: Codificar el contenido en Base64 según exige la API de GitHub
+
     const base64Content = Buffer.from(
         input.content,
         'utf-8'
     ).toString('base64');
 
-    // Paso 3: Crear o sobrescribir el archivo mediante un commit
+
     const commitResponse = await withRetry(
         () =>
             octokit.rest.repos.createOrUpdateFileContents({

@@ -8,7 +8,7 @@ const LEVEL_PRIORITY: Record<LogLevel, number> = {
 };
 
 function sanitize(text: string): string {
-    // Enmascara tokens clásicos (ghp_, gho_, github_pat_) o headers Bearer si aparecieran por error
+
     return text
         .replace(/(ghp_|gho_|github_pat_)[a-zA-Z0-9_]+/g, '[REDACTED_GITHUB_TOKEN]')
         .replace(/Bearer\s+[a-zA-Z0-9._-]+/gi, 'Bearer [REDACTED]');

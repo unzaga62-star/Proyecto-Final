@@ -1,12 +1,7 @@
 import { z } from 'zod';
 import { ValidationError } from '../errors/customErrors.js';
 
-/**
- * Regla reusable para nombres de repositorios según consigna y restricciones de GitHub:
- * - Entre 3 y 100 caracteres
- * - Solo caracteres alfanuméricos y guiones (-)
- * - Sin guiones al inicio o al final
- */
+
 export const repoNameSchema = z
     .string()
     .trim()

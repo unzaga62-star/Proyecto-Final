@@ -4,11 +4,7 @@ import { logger } from '../utils/logger.js';
 
 let octokitInstance: Octokit | null = null;
 
-/**
- * Devuelve una instancia única (Singleton) de Octokit autenticada con GITHUB_TOKEN.
- * Separar este cliente de las operaciones permite reemplazarlo con mocks en Vitest
- * sin modificar la lógica de negocio ni hacer llamadas reales a la red.
- */
+
 export function getOctokitClient(): Octokit {
     if (!octokitInstance) {
         const { GITHUB_TOKEN } = getEnv();
@@ -22,9 +18,7 @@ export function getOctokitClient(): Octokit {
     return octokitInstance;
 }
 
-/**
- * Permite reiniciar la instancia en memoria (útil para aislamiento entre tests unitarios).
- */
+
 export function resetOctokitClient(): void {
     octokitInstance = null;
 }
